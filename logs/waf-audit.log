@@ -1,0 +1,4 @@
+2026-12-13 21:23:48 | WARN | Threat Detected
+2026-12-13 21:23:48 | WARN | Client IP: 127.0.0.1 | Method: GET | Query: name=../confidential/passwords.txt | URI: /demo/file | Threat: PATH_TRAVERSAL | Action: BLOCKED | Status: 403 
+2026-12-14 00:45:55 | WARN | Threat Detected
+2026-12-14 00:45:55 | WARN | Client IP: 127.0.0.1 | Method: GET | Query: name=../confidential/passwords.txt | URI: /demo/file | Threat: PATH_TRAVERSAL | Action: BLOCKED | Status: 403 

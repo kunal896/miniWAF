@@ -1,5 +1,7 @@
 package com.pm.miniwaf.Filters;
 
+import com.pm.miniwaf.Services.WafAuditService;
+import com.pm.miniwaf.Services.WafStatService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -16,24 +18,32 @@ public class WAFfilter extends OncePerRequestFilter {
 
     private final RuleEngineWAF ruleEngineWAF;
     private final boolean enabled;
+    private final WafAuditService wafAuditService;
+    private final WafStatService wafStatService;
 
-    public WAFfilter(RuleEngineWAF ruleEngineWAF, @Value("${waf.enabled}") boolean enabled) {
+    public WAFfilter(RuleEngineWAF ruleEngineWAF, @Value("${waf.enabled}") boolean enabled, WafAuditService wafAuditService, WafStatService wafStatService) {
         this.ruleEngineWAF = ruleEngineWAF;
         this.enabled = enabled;
+        this.wafAuditService = wafAuditService;
+        this.wafStatService = wafStatService;
     }
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
        if(enabled){
-           logger.info("Incoming request to: " + request.getRequestURI() + " -type: " + request.getMethod());
            Map<String,String[]> parameterMap = request.getParameterMap();
 
            threatType check = ruleEngineWAF.ruleCheck(parameterMap, request.getRequestURI());
 
            if(check!=threatType.NONE) {
-               logger.warn("Threat Detected: " + check);
+               wafAuditService.logBlockedRequest(request,check);
                response.sendError(403, "bad boy");
+               wafStatService.recordBlocked(check);
                return;
+           }
+
+           if (!request.getRequestURI().equals("/api/waf/stats")) {
+               wafStatService.recordAllowed();
            }
 
            filterChain.doFilter(request,response);

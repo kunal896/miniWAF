@@ -1,0 +1,25 @@
+<configuration>
+
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <appender name="WAF_AUDIT"
+              class="ch.qos.logback.core.FileAppender">
+        <file>logs/waf-audit.log</file>
+        <append>true</append>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} | %level | %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.pm.miniwaf.Services.WafAuditService"
+            level="WARN" additivity="false">
+        <appender-ref ref="WAF_AUDIT"/>
+        <appender-ref ref="CONSOLE"/>
+    </logger>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+    </root>
+
+</configuration>
