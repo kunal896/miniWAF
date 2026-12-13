@@ -1,0 +1,26 @@
+TOC Syllabus:
+
+M1 – Finite Automata
+
+* Mathematical preliminaries & notations, central concepts of automata theory
+* DFA, NFA, equivalence of DFA & NFA, FA with Epsilon transitions, applications of FA
+
+M2 – Regular Expressions
+
+* Regular languages & regular expressions
+* Finite Automata and regular expressions, properties & applications of regular expressions
+
+M3 – Regular Languages
+
+* Properties of regular languages, Pumping Lemma, closure properties
+* Equivalence and minimization of Finite Automata
+
+M4 – Context-Free Grammar & PDA
+
+* CFLs, CFGs, parse trees, ambiguity in grammars & languages, applications of CFGs
+* Pushdown Automata (PDA), languages of PDA, equivalence & conversion between PDA and CFG
+
+M5 – CFL Properties & Turing Machines
+
+* Normal Forms (CNF, GNF) for CFGs, Pumping Lemma & closure properties of CFLs
+* Turing Machines, programming techniques for TMs, multi-tape Turing Machines

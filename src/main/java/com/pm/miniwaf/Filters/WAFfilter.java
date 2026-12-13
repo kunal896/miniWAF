@@ -28,15 +28,11 @@ public class WAFfilter extends OncePerRequestFilter {
            logger.info("Incoming request to: " + request.getRequestURI() + " -type: " + request.getMethod());
            Map<String,String[]> parameterMap = request.getParameterMap();
 
-           threatType check = ruleEngineWAF.ruleCheck(parameterMap);
+           threatType check = ruleEngineWAF.ruleCheck(parameterMap, request.getRequestURI());
 
-           if(check==threatType.XSS){
-               response.sendError(403,"bad boy");
-               logger.warn("XSS Detected");
-               return;
-           } else if (check==threatType.SQLI) {
-               response.sendError(403,"bad boy");
-               logger.warn("SQLi Detected");
+           if(check!=threatType.NONE) {
+               logger.warn("Threat Detected: " + check);
+               response.sendError(403, "bad boy");
                return;
            }
 

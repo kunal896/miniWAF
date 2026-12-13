@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SQL Injection Demo</title>
+</head>
+<body>
+
+<h1>User Search</h1>
+
+<form th:action="@{/demo/sql}" method="get">
+    <input type="text" name="userName" placeholder="Enter username">
+    <button type="submit">Search</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Department</th>
+        <th>Role</th>
+    </tr>
+
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.userName}"></td>
+        <td th:text="${user.department}"></td>
+        <td th:text="${user.role}"></td>
+    </tr>
+</table>
+
+</body>
+</html>

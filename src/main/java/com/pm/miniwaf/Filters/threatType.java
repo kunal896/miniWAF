@@ -2,6 +2,6 @@ package com.pm.miniwaf.Filters;
 
 
     public enum threatType{
-        NONE,XSS,SQLI
+        NONE,XSS,SQLI,PATH_TRAVERSAL
     }
 

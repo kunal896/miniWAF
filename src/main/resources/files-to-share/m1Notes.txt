@@ -1,0 +1,31 @@
+
+MODULE 1: FINITE AUTOMATA
+=========================
+
+- Preliminaries & Core Concepts:
+  An alphabet (Sigma) is a finite set of symbols; a string (w) is a finite
+  sequence (epsilon = empty string); a language (L) is a set of strings over
+  Sigma*. Automata are abstract machines that accept or reject strings.
+
+- Finite Automata (FA):
+  Defined as a 5-tuple (Q, Sigma, delta, q0, F) -- states, alphabet,
+  transition function, start state, and final states.
+
+- DFA (Deterministic Finite Automaton):
+  Exactly one transition per state-symbol pair (delta: Q x Sigma -> Q).
+  No ambiguity.
+
+- NFA (Nondeterministic Finite Automaton):
+  Zero, one, or multiple transitions per symbol (delta: Q x Sigma -> 2^Q).
+  Accepts if any path reaches a final state.
+
+- DFA-NFA Equivalence:
+  Both recognize the exact same class of languages (regular languages).
+  Any NFA converts to a DFA via subset construction.
+
+- Epsilon-NFA:
+  Allows transitions without consuming input. Eliminated using epsilon-closure.
+
+- Applications:
+  Compiler lexical analyzers, regex engines, text search, and protocol
+  verification.
