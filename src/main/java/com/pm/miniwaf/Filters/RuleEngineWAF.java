@@ -4,6 +4,7 @@ package com.pm.miniwaf.Filters;
 import org.springframework.stereotype.Service;
 
 import java.util.Map;
+import java.util.Locale;
 
 
 @Service
@@ -14,12 +15,12 @@ public class RuleEngineWAF {
        for(String str[]: parameterMap.values()){
            for(String s: str){
 
-               if(s.toLowerCase().contains("<script")){
+               if(s.toLowerCase(Locale.ROOT).contains("<script")){
 
                    return threatType.XSS;
                }
 
-               if(s.equalsIgnoreCase("' OR 1=1")){
+               if(s.toLowerCase(Locale.ROOT).contains("' or 1=1")){
                    return threatType.SQLI;
                }
            }

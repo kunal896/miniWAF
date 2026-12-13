@@ -25,7 +25,7 @@ public class WAFfilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
        if(enabled){
-           logger.info("Incoming request to: " + request.getRequestURI() + " -type: " + request.getMethod() + " -params: " + request.getQueryString());
+           logger.info("Incoming request to: " + request.getRequestURI() + " -type: " + request.getMethod());
            Map<String,String[]> parameterMap = request.getParameterMap();
 
            threatType check = ruleEngineWAF.ruleCheck(parameterMap);
