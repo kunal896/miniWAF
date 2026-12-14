@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniWAF statistics</title>
+  <link rel="stylesheet" href="portal.css">
+</head>
+<body>
+  <header><div class="wrap"><strong>MiniWAF</strong></div></header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Request statistics</h1>
+      <button id="refresh">Refresh</button>
+    </div>
+    <p id="update" role="status"></p>
+    <dl>
+      <div><dt>Total inspected</dt><dd id="totalInspected">—</dd></div>
+      <div><dt>Allowed</dt><dd id="allowed">—</dd></div>
+      <div><dt>Blocked</dt><dd id="blocked">—</dd></div>
+    </dl>
+    <h2>Blocked requests by category</h2>
+    <dl>
+      <div><dt>Cross-site scripting</dt><dd id="xss">—</dd></div>
+      <div><dt>SQL injection</dt><dd id="sqli">—</dd></div>
+      <div><dt>Path traversal</dt><dd id="pt">—</dd></div>
+    </dl>
+  </main>
+  <script>
+    const button = document.getElementById("refresh");
+    const message = document.getElementById("update");
+
+    async function loadStats() {
+      button.disabled = true;
+      message.classList.remove("error");
+      message.textContent = "Loading statistics…";
+      try {
+        const response = await fetch("/api/waf/stats", { cache: "no-store" });
+        if (!response.ok) throw new Error();
+        const stats = await response.json();
+        for (const field of document.querySelectorAll("dd")) {
+          field.textContent = stats[field.id] ?? "—";
+        }
+        message.textContent = "Updated at " + new Date().toLocaleTimeString();
+      } catch {
+        message.classList.add("error");
+        message.textContent = "Could not refresh statistics. Any displayed counts may be outdated.";
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    button.addEventListener("click", loadStats);
+    loadStats();
+  </script>
+</body>
+</html>

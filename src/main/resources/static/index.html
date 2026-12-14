@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Portal</title>
+  <link rel="stylesheet" href="portal.css">
+  <script src="portal.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <strong>Campus Portal</strong>
+      <span>MVJ College of Engineering</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Student services</h1>
+
+    <form action="/demo" method="get">
+      <div>
+        <h2>Greetings</h2>
+        <label for="greeting">Enter your name for a personal greeting.</label>
+      </div>
+      <div>
+        <div class="controls">
+          <input id="greeting" name="name" placeholder="Your name" autocomplete="given-name" required>
+          <button>Greet me</button>
+        </div>
+        <output for="greeting"></output>
+      </div>
+    </form>
+
+    <form action="/demo/sql" method="get">
+      <div>
+        <h2>Student directory</h2>
+        <label for="student">Search by exact name, including capitals.</label>
+      </div>
+      <div>
+        <div class="controls">
+          <input id="student" name="name" type="search" placeholder="e.g. Kunal" required>
+          <button>Search</button>
+        </div>
+        <output for="student"></output>
+      </div>
+    </form>
+
+    <form action="/demo/file" method="get">
+      <div>
+        <h2>Study resources</h2>
+        <label for="resource">Choose a shared file or type its name.</label>
+      </div>
+      <div>
+        <div class="controls">
+          <input id="resource" name="name" list="files" placeholder="File name" autocomplete="off" required>
+          <button>Open file</button>
+        </div>
+        <datalist id="files">
+          <option value="m1Notes.txt"></option>
+          <option value="Syllabus.txt"></option>
+        </datalist>
+        <small>Available files · m1Notes.txt and Syllabus.txt</small>
+        <output for="resource"></output>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

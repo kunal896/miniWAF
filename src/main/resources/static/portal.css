@@ -1,0 +1,89 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fafaf7;
+  color: #202e29;
+  font: 16px/1.5 Arial, sans-serif;
+}
+
+.wrap { width: min(940px, 90%); margin: auto; }
+
+header {
+  background: white;
+  border-top: 4px solid #255747;
+  border-bottom: 1px solid #d7ddd8;
+}
+
+header .wrap, .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+header .wrap { padding: 20px 0; }
+header strong { font: bold 25px Georgia, serif; color: #235342; }
+header span, label, small, #update { color: #58655f; font-size: 14px; }
+
+main.wrap { padding: clamp(34px, 7vw, 76px) 0; }
+h1 { margin: 0; font: 400 clamp(34px, 5vw, 46px)/1.2 Georgia, serif; }
+h2 { margin: 0 0 5px; font-size: 19px; }
+main > h1, .heading { margin-bottom: 30px; }
+
+form {
+  display: grid;
+  grid-template-columns: 40% 1fr;
+  gap: 20px;
+  padding: 34px 0;
+  border-top: 1px solid #cdd6cf;
+}
+
+form:last-child { border-bottom: 1px solid #cdd6cf; }
+form > div { min-width: 0; }
+.controls { display: flex; gap: 10px; margin-top: 4px; }
+
+input, button {
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 5px;
+  border: 1px solid #abb9b1;
+}
+
+input { flex: 1; min-width: 0; background: white; }
+button {
+  width: 114px;
+  background: #255747;
+  color: white;
+  border-color: transparent;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+button:hover { background: #183f33; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 2px solid #30785f; outline-offset: 3px; }
+small { display: block; margin-top: 8px; font-size: 13px; }
+
+output:not(:empty) {
+  display: block;
+  margin-top: 18px;
+  padding-left: 14px;
+  border-left: 3px solid #99b4a4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.error, #update.error { color: #982f26; border-color: #ba5547; }
+
+dl { margin: 0 0 32px; }
+dl div { display: flex; justify-content: space-between; padding: 12px 0; border-top: 1px solid #cdd6cf; }
+dd { font-weight: bold; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 740px) {
+  form { grid-template-columns: 1fr; gap: 12px; padding: 24px 0; }
+  header .wrap { align-items: start; flex-direction: column; }
+  button { width: 98px; padding-inline: 6px; }
+  input { padding-inline: 10px; }
+}
